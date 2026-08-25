@@ -14,6 +14,7 @@
 
 **6. How do you handle secrets?**  Avoid committing or hardcoding them. Prefer managed identity/Key Vault, mark unavoidable inputs `sensitive`, store CI secrets in the platform’s secret manager, and recognize that sensitive values can still be present in state.
 
+
 ## State, modules, and environments
 
 **7. Why use remote state?**  It enables team sharing, locking, access control, encryption, backups, and auditability. Azure Storage backend is a common Azure choice.
@@ -28,6 +29,7 @@
 
 **12. How do you share data between configurations?**  Prefer querying source-of-truth APIs with data sources. Use `terraform_remote_state` only when its access and coupling trade-offs are acceptable.
 
+
 ## Resource lifecycle and refactoring
 
 **13. What does `lifecycle` do?**  It tunes replacement and drift behavior. `create_before_destroy`, `prevent_destroy`, `ignore_changes`, and `replace_triggered_by` require deliberate use because they change normal reconciliation.
@@ -39,6 +41,7 @@
 **16. How do you import existing infrastructure?**  Write the matching configuration, use an `import` block (or `terraform import`), then plan to discover differences and iteratively align the code. Import does not generate complete configuration.
 
 **17. What is drift?**  Drift is a difference between configuration/state and real infrastructure, often caused by portal or pipeline changes. Detect it via scheduled plans; decide whether to codify, revert, or intentionally ignore the change.
+
 
 ## Azure, delivery, and security
 
