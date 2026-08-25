@@ -1,0 +1,26 @@
+# Terraform working directories and state
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Plans and CLI files
+*.tfplan
+.terraformrc
+terraform.rc
+
+# Local variable and override files (examples remain tracked)
+terraform.tfvars
+terraform.tfvars.json
+*.auto.tfvars
+*.auto.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/

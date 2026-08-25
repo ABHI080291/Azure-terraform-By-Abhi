@@ -1,0 +1,28 @@
+trigger:
+  branches:
+    include: [main]
+pr:
+  branches:
+    include: [main]
+pool:
+  vmImage: ubuntu-latest
+steps:
+  - checkout: self
+  - task: TerraformInstaller@1
+    inputs:
+      terraformVersion: 1.10.0
+  - bash: terraform fmt -check -recursive
+    displayName: Format check
+  - bash: |
+      set -euo pipefail
+      for dir in 01-basics 02-variables-outputs 13-functions-expressions 14-provisioners 16-testing-validation; do
+        terraform -chdir="$dir" init -backend=false
+        terraform -chdir="$dir" validate
+      done
+    displayName: Initialize and validate examples
+  - bash: terraform -chdir=16-testing-validation test
+    displayName: Terraform tests
+
+# For plan/apply jobs: authenticate using an Azure Resource Manager service connection
+# with workload identity federation, run init against the environment backend, publish
+# the plan artifact, and apply it only from a protected stage after approval.

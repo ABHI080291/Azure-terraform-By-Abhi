@@ -1,0 +1,30 @@
+name: Terraform validation
+
+on:
+  pull_request:
+    paths: ["**/*.tf", "**/*.tfvars.example", ".github/workflows/**"]
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.0"
+      - name: Format check
+        run: terraform fmt -check -recursive
+      - name: Initialize and validate offline-safe examples
+        shell: bash
+        run: |
+          set -euo pipefail
+          for dir in 01-basics 02-variables-outputs 13-functions-expressions 14-provisioners 16-testing-validation; do
+            terraform -chdir="$dir" init -backend=false
+            terraform -chdir="$dir" validate
+          done
+      - name: Run Terraform tests
+        run: terraform -chdir=16-testing-validation test

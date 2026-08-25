@@ -1,0 +1,3 @@
+resource_group_name = "rg-tf-network-yourinitials-dev"
+location            = "centralindia"
+name_suffix         = "yourinitialsdev"

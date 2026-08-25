@@ -1,0 +1,6 @@
+resource_group_name = "rg-tf-learning-yourinitials-dev"
+location            = "centralindia"
+tags = {
+  project     = "terraform-learning"
+  environment = "dev"
+}

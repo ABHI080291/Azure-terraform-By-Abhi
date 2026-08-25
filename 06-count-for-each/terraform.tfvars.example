@@ -1,0 +1,6 @@
+name_suffix = "yourinitialsdev"
+resource_groups = {
+  app = { name = "rg-app-yourinitials-dev", location = "centralindia", tags = { workload = "app" } }
+  ops = { name = "rg-ops-yourinitials-dev", location = "centralindia", tags = { workload = "operations" } }
+}
+# create_sandboxes = true

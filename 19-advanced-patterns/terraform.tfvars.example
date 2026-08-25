@@ -1,0 +1,3 @@
+workload    = "payments"
+environment = "dev"
+extra_tags  = { cost_center = "engineering" }
